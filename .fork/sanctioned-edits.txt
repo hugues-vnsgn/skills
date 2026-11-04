@@ -19,7 +19,7 @@
 # Verify (should print nothing beyond fork-owned trees):
 #   git fetch upstream && git diff --name-status -M upstream/main
 #
-# Last verified: 2026-10-22 against upstream/main 5beb35b040e3de97e54fa9e386d7e42d15c295c2
+# Last verified: 2026-11-04 against upstream/main 4ae2317ddb22b046e26455e4f9c9b3aaaf62212d
 
 # --- Modified upstream files ---
 # `.claude-plugin/marketplace.json` shares only its path with upstream's: the
@@ -83,6 +83,8 @@ skills/misc/scaffold-exercises/SKILL.md
 skills/misc/scaffold-exercises/agents/openai.yaml
 skills/misc/setup-pre-commit/SKILL.md
 skills/misc/setup-pre-commit/agents/openai.yaml
+skills/in-progress/software-factory/SKILL.md
+skills/in-progress/software-factory/agents/openai.yaml
 
 # --- Deleted upstream files (must stay absent) ---
 # The setup skill is the fork's, re-homed under `skills/house/platform/`;

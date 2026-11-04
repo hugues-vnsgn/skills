@@ -69,6 +69,7 @@ You invoke any of them by typing `/<name>`. Entries marked _(auto)_ the agent ca
 - **[handoff](../productivity/handoff.md)**: compact this conversation into a document the next agent can pick up.
 - **[claude-handoff](../../skills/in-progress/claude-handoff/SKILL.md)**: same idea, but hands off to a fresh background agent that starts immediately.
 - **[loop-me](../../skills/in-progress/loop-me/SKILL.md)**: you want to build a workflow of your own and need the spec grilled out of you first.
+- **[software-factory](../../skills/in-progress/software-factory/SKILL.md)**: shared vocabulary for designing a software factory (the agent tasks it runs and the services it plugs into). Call it alongside a grilling session.
 
 ## Thinking out loud
 

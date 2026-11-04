@@ -121,6 +121,14 @@ This is a one-line divergence on purpose. MIT requires that "the above copyright
 
 **Recipe:** take upstream's version of all six files, then re-add those two lines. If upstream makes a skill user-invoked itself, its files match the fork's again: drop both entries from [`sanctioned-edits.txt`](./sanctioned-edits.txt), which `forkcheck` demands once they are identical. If upstream deletes or moves one, follow the move and keep the two lines.
 
+### `skills/in-progress/software-factory/`: frontmatter quoted, `agents/openai.yaml` added
+
+Affected: `skills/in-progress/software-factory/SKILL.md` and `skills/in-progress/software-factory/agents/openai.yaml` (added).
+
+**Why:** upstream shipped the skill in `4ae2317` with an unquoted `: ` inside its `description`, which is not valid YAML, so the frontmatter does not parse and installers cannot read its name or description. It also shipped without the `agents/openai.yaml` every other upstream skill carries, though its `SKILL.md` sets `disable-model-invocation: true`. The fork quotes the description (no wording change) and adds an `agents/openai.yaml` with `policy.allow_implicit_invocation: false`, matching upstream's other user-invoked `in-progress/` skills. First seen in the 2026-11-04 sync.
+
+**Recipe:** take upstream's version, then re-quote the `description` value if it still contains `: ` unquoted, and keep the fork's `agents/openai.yaml` unless upstream adds its own. Once upstream fixes either file, `forkcheck` reports it identical to upstream: drop its entry from [`sanctioned-edits.txt`](./sanctioned-edits.txt) and, when both are gone, this section.
+
 ### `skills/engineering/{ask-matt,code-review,to-spec,to-tickets,triage,wayfinder}/SKILL.md`
 
 **Why:** router entries and cross-references for fork skills (the `mobile` and `platform` domains). These cite fork skills by name, not by path, so the move left them unchanged.

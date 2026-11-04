@@ -256,6 +256,12 @@ skills:
     domain: in-progress
     audience: [engineer]
     owner: "@hugues-vnsgn"
+  - name: software-factory
+    path: skills/in-progress/software-factory
+    origin: upstream
+    domain: in-progress
+    audience: [engineer, staff]
+    owner: "@hugues-vnsgn"
   - name: writing-beats
     path: skills/in-progress/writing-beats
     origin: upstream

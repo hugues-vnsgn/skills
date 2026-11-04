@@ -2,7 +2,7 @@
 
 # Skill catalog
 
-Every skill in this repo: 65 total (37 upstream, 28 fork-authored).
+Every skill in this repo: 66 total (38 upstream, 28 fork-authored).
 
 `Origin` says who owns the bytes (`upstream` = [mattpocock/skills](https://github.com/mattpocock/skills), which may rewrite them in any sync; `fork` = this repo). `Audience` is who the skill is for; a skill can serve several roles. A skill marked _(beta)_ is not promoted: no docs page, and not listed in the top-level README. Edit [.fork/catalog.yaml](.fork/catalog.yaml) and regenerate; never edit this file.
 
@@ -41,6 +41,7 @@ Every skill in this repo: 65 total (37 upstream, 28 fork-authored).
 | [claude-handoff](skills/in-progress/claude-handoff/SKILL.md) | upstream | in-progress | engineer, designer, analyst, qa, staff | @hugues-vnsgn |
 | [loop-me](skills/in-progress/loop-me/SKILL.md) | upstream | in-progress | engineer, staff | @hugues-vnsgn |
 | [setup-ts-deep-modules](skills/in-progress/setup-ts-deep-modules/SKILL.md) | upstream | in-progress | engineer | @hugues-vnsgn |
+| [software-factory](skills/in-progress/software-factory/SKILL.md) | upstream | in-progress | engineer, staff | @hugues-vnsgn |
 | [writing-beats](skills/in-progress/writing-beats/SKILL.md) | upstream | in-progress | analyst, designer | @hugues-vnsgn |
 | [writing-fragments](skills/in-progress/writing-fragments/SKILL.md) | upstream | in-progress | analyst, designer | @hugues-vnsgn |
 | [writing-shape](skills/in-progress/writing-shape/SKILL.md) | upstream | in-progress | analyst, designer | @hugues-vnsgn |

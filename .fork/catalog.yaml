@@ -206,12 +206,6 @@ skills:
     domain: misc
     audience: [engineer]
     owner: "@hugues-vnsgn"
-  - name: setup-pre-commit
-    path: skills/misc/setup-pre-commit
-    origin: upstream
-    domain: misc
-    audience: [engineer]
-    owner: "@hugues-vnsgn"
 
   # --- upstream: in-progress ---
   - name: chief-of-staff
@@ -279,6 +273,12 @@ skills:
     origin: upstream
     domain: in-progress
     audience: [analyst, designer]
+    owner: "@hugues-vnsgn"
+  - name: perfect-docs
+    path: skills/in-progress/perfect-docs
+    origin: upstream
+    domain: in-progress
+    audience: [engineer]
     owner: "@hugues-vnsgn"
 
   # --- fork: mobile ---

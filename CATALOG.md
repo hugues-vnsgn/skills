@@ -36,10 +36,10 @@ Every skill in this repo: 66 total (38 upstream, 28 fork-authored).
 | [git-guardrails-claude-code](skills/misc/git-guardrails-claude-code/SKILL.md) | upstream | misc | engineer | @hugues-vnsgn |
 | [migrate-to-shoehorn](skills/misc/migrate-to-shoehorn/SKILL.md) | upstream | misc | engineer | @hugues-vnsgn |
 | [scaffold-exercises](skills/misc/scaffold-exercises/SKILL.md) | upstream | misc | engineer | @hugues-vnsgn |
-| [setup-pre-commit](skills/misc/setup-pre-commit/SKILL.md) | upstream | misc | engineer | @hugues-vnsgn |
 | [chief-of-staff](skills/in-progress/chief-of-staff/SKILL.md) | upstream | in-progress | engineer, staff | @hugues-vnsgn |
 | [claude-handoff](skills/in-progress/claude-handoff/SKILL.md) | upstream | in-progress | engineer, designer, analyst, qa, staff | @hugues-vnsgn |
 | [loop-me](skills/in-progress/loop-me/SKILL.md) | upstream | in-progress | engineer, staff | @hugues-vnsgn |
+| [perfect-docs](skills/in-progress/perfect-docs/SKILL.md) | upstream | in-progress | engineer | @hugues-vnsgn |
 | [setup-ts-deep-modules](skills/in-progress/setup-ts-deep-modules/SKILL.md) | upstream | in-progress | engineer | @hugues-vnsgn |
 | [software-factory](skills/in-progress/software-factory/SKILL.md) | upstream | in-progress | engineer, staff | @hugues-vnsgn |
 | [writing-beats](skills/in-progress/writing-beats/SKILL.md) | upstream | in-progress | analyst, designer | @hugues-vnsgn |

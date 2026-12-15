@@ -14,7 +14,7 @@ This repo (`hugues-vnsgn/skills`) is a personal fork of [`mattpocock/skills`](ht
 | `.fork/` | The fork control plane: the sidecar [catalog](./.fork/catalog.yaml), the [last-synced upstream SHA](./.fork/upstream.lock), the [divergence record](./.fork/divergence.md), the [sanctioned-edits list](./.fork/sanctioned-edits.txt) CI reads, and the [sync playbook](./.fork/sync-playbook.md) |
 | `.github/CODEOWNERS` | PR approval authority: a team per `skills/house/<domain>/`, maintainers over upstream territory and the control plane |
 | `MAINTENANCE.md` | This file |
-| Upstream files touched | `README.md` (reframed as fork README + house sections), `CLAUDE.md` (the house tree, plugin route removed), `skills/engineering/tdd/SKILL.md` (KMP section at the end); upstream's `setup-matt-pocock-skills/` deleted, and `.claude-plugin/` reduced to a generated `marketplace.json`, which is grouping metadata for the skills.sh picker and never an install route, with `plugin.json` still deleted. On conflict, regenerate ours (`python3 scripts/generate-marketplace.py`); never take upstream's. The full record, with a resolution recipe per divergence, is [.fork/divergence.md](./.fork/divergence.md). |
+| Upstream files touched | `README.md` (reframed as fork README + house sections), `AGENTS.md` (kept a symlink to the fork's own `CLAUDE.md`, which carries the house tree with the plugin route removed), `skills/engineering/tdd/SKILL.md` (KMP section at the end); upstream's `setup-matt-pocock-skills/` deleted, and `.claude-plugin/` reduced to a generated `marketplace.json`, which is grouping metadata for the skills.sh picker and never an install route, with `plugin.json` still deleted. On conflict, regenerate ours (`python3 scripts/generate-marketplace.py`); never take upstream's. The full record, with a resolution recipe per divergence, is [.fork/divergence.md](./.fork/divergence.md). |
 
 ## Syncing with upstream
 
@@ -26,7 +26,7 @@ Three habits carry most of the value, and the playbook is mostly scaffolding aro
 
 - **Merge, never rebase**: rebasing replays every fork commit against every upstream change and rewrites published history.
 - **Sync-only branches**: a reviewer should be able to read every non-upstream hunk as a conflict resolution. Improvements the sync inspires go in a follow-up PR.
-- **`git config rerere.enabled true`, once per clone**: the recurring prose conflicts (fork framing in `README.md`, `CLAUDE.md`, the bucket READMEs) are always "keep both", and rerere replays that resolution for free after the first time.
+- **`git config rerere.enabled true`, once per clone**: the recurring prose conflicts (fork framing in `README.md` and the bucket READMEs) are always "keep both", and rerere replays that resolution for free after the first time.
 
 CI's `forkcheck` guard holds the boundary between syncs; at sync time run it against the merged ref (`--upstream-ref upstream/main`). Advance [`.fork/upstream.lock`](./.fork/upstream.lock) as part of the sync, because it's what makes the next one's "what changed since?" a single `git log`.
 

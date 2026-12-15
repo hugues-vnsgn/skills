@@ -10,11 +10,13 @@
   "license": "MIT",
   "scripts": {
     "changeset": "changeset",
-    "version": "changeset version"
+    "version": "changeset version",
+    "check-frontmatter": "node scripts/check-frontmatter.mjs"
   },
   "devDependencies": {
     "@changesets/changelog-github": "^0.7.0",
-    "@changesets/cli": "^2.30.0"
+    "@changesets/cli": "^2.30.0",
+    "yaml": "^2.9.1"
   },
   "packageManager": "npm@10.9.4"
 }

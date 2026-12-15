@@ -10,7 +10,6 @@ You invoke any of them by typing `/<name>`. Entries marked _(auto)_ the agent ca
 
 - **[setup-osxsystem-skills](../house/platform/setup-osxsystem-skills.md)**: run this before anything else in a new repo: it picks the issue tracker, the triage labels, and where docs get written. `/triage`, `/to-spec` and `/to-tickets` do nothing sensible until it has.
 - **[git-guardrails-claude-code](../../skills/misc/git-guardrails-claude-code/SKILL.md)** _(auto)_: install the hook that blocks `git push`, `reset --hard` and friends before an agent can run them.
-- **[setup-pre-commit](../../skills/misc/setup-pre-commit/SKILL.md)**: wire Husky + lint-staged so formatting, types and tests run at commit time instead of in review.
 - **[setup-ts-deep-modules](../../skills/in-progress/setup-ts-deep-modules/SKILL.md)**: TypeScript repos only: enforce that each package is reachable only through its entry point.
 
 ## The main flow
@@ -36,6 +35,7 @@ You invoke any of them by typing `/<name>`. Entries marked _(auto)_ the agent ca
 - **[research](../engineering/research.md)** _(auto)_: delegate the reading to a background agent and get back a cited Markdown file instead of a guess.
 - **[project-organization](../../skills/house/delivery/project-organization/SKILL.md)** _(auto)_: where any output file goes and what it's called: plans, reports, journals, assets, and their markdown templates. Beta.
 - **[wizard](../engineering/wizard.md)** _(auto)_: the steps only a human can do (dashboards, credentials, a cutover) become an interactive bash script that walks them through it.
+- **[perfect-docs](../../skills/in-progress/perfect-docs/SKILL.md)** _(auto, experimental)_: the target state for a library's docs site (quick starts, Learn, Guides, Reference), for writing, restructuring or auditing one.
 - **[migrate-to-shoehorn](../../skills/misc/migrate-to-shoehorn/SKILL.md)**: mechanical: replace `as` assertions in TypeScript tests with shoehorn.
 - **[scaffold-exercises](../../skills/misc/scaffold-exercises/SKILL.md)**: mechanical: stub out an exercise tree (problems, solutions, explainers) for course material.
 

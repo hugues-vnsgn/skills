@@ -19,7 +19,7 @@
 # Verify (should print nothing beyond fork-owned trees):
 #   git fetch upstream && git diff --name-status -M upstream/main
 #
-# Last verified: 2026-10-22 against upstream/main 5beb35b040e3de97e54fa9e386d7e42d15c295c2
+# Last verified: 2026-12-15 against upstream/main 295a2de07ad67c3a37665d2784377a030dcffac4
 
 # --- Modified upstream files ---
 # `.claude-plugin/marketplace.json` shares only its path with upstream's: the
@@ -33,7 +33,9 @@
 .agents/writing-docs.md
 .changeset/config.json
 .gitignore
-CLAUDE.md
+# Kept a symlink to the fork's `CLAUDE.md`. Upstream made `AGENTS.md` its real
+# instructions file and deleted `CLAUDE.md` in 26fa27a; see divergence.md.
+AGENTS.md
 # Upstream's MIT text kept verbatim, with the fork's copyright line added
 # beneath upstream's. MIT requires the original notice to travel with the
 # copies, and this repo vendors upstream's skill trees byte-for-byte.
@@ -81,8 +83,7 @@ skills/misc/migrate-to-shoehorn/SKILL.md
 skills/misc/migrate-to-shoehorn/agents/openai.yaml
 skills/misc/scaffold-exercises/SKILL.md
 skills/misc/scaffold-exercises/agents/openai.yaml
-skills/misc/setup-pre-commit/SKILL.md
-skills/misc/setup-pre-commit/agents/openai.yaml
+skills/in-progress/software-factory/agents/openai.yaml
 
 # --- Deleted upstream files (must stay absent) ---
 # The setup skill is the fork's, re-homed under `skills/house/platform/`;

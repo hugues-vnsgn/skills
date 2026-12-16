@@ -16,6 +16,7 @@ The machine-readable half of this file is [`sanctioned-edits.txt`](./sanctioned-
 
 | Path | What | Sync note |
 |---|---|---|
+| `CLAUDE.md` | The fork's instructions file: upstream's conventions plus the house tree, the beads block and the fork's tracker pointers. Upstream deleted its `CLAUDE.md` in `26fa27a` and made `AGENTS.md` the real file; the fork kept `CLAUDE.md` real, so since the 2026-12-15 sync it is a fork addition | Sync-active through `AGENTS.md`: upstream's edits land there and are ported here by hand; see the `AGENTS.md` section below. |
 | `skills/house/mobile/` | The fork's KMP/CMP skills, in the `mobile` domain of the fork-owned `skills/house/` tree | Upstream writes nothing under `skills/house/`. `kmp-test-seams` carries the KMP guidance that used to be appended to upstream's `tdd` skill; see below. |
 | `docs/house/mobile/` | Docs pages for the mobile domain, mirroring the skill tree (fork-local; never published to aihero.dev) | None |
 | `skills/house/platform/` | The `platform` domain, the workbench rather than the code: `use-git-worktree` (the workspace a change is built in, promoted straight out of `in-development/` on 2026-08-25); `setup-osxsystem-skills`; `port-from-repo` (re-authored from ClaudeKit's `xia`); and the beta residents `when-stuck` (re-authored from Microsoft Amplifier via ClaudeKit's `problem-solving`), `herdr` and `sync-upstream`. Design recorded in the 2026-08-10 ClaudeKit adoption spec, dropped in `b0f14da` | Re-homed here on 2026-08-13; upstream's `setup-matt-pocock-skills` stays deleted; see below. |
@@ -83,9 +84,9 @@ Affected: `skills/engineering/implement-spec/` and `docs/engineering/implement-s
 
 **Recipe:** preserve `CONTEXT.md` and reconcile useful changes to upstream's root glossary into it, keeping fork vocabulary and configuration. Delete the root `GLOSSARY.md` after reconciling. Take the new `GLOSSARY.md` and `GLOSSARY-MAP.md` defaults in upstream skills and setup templates; fork skills follow the project's configured glossary path and use those new defaults when no path is configured.
 
-### Prose files: `README.md`, `CLAUDE.md`, `MAINTENANCE.md`-adjacent conventions
+### Prose files: `README.md`, `MAINTENANCE.md`-adjacent conventions
 
-Affected: `README.md`, `CLAUDE.md`, `.agents/install-block.md`, `.agents/writing-docs.md`, `.agents/adr/0001-explicit-setup-pointer-only-for-hard-dependencies.md`, `skills/{engineering,in-progress,misc}/README.md`, `docs/engineering/*.md`, `docs/productivity/wait-what.md`.
+Affected: `README.md`, `.agents/install-block.md`, `.agents/writing-docs.md`, `.agents/adr/0001-explicit-setup-pointer-only-for-hard-dependencies.md`, `skills/{engineering,in-progress,misc}/README.md`, `docs/engineering/*.md`, `docs/productivity/wait-what.md`.
 
 **Why:** fork framing (osxsystem, not mattpocock), the house tree's sections, the fork's setup-skill name, and install commands pointing at `hugues-vnsgn/skills`. `skills/engineering/README.md` and `skills/in-progress/README.md` now diverge by *omission*, because the fork skills they used to list live under `skills/house/platform/`.
 
@@ -94,6 +95,19 @@ Affected: `README.md`, `CLAUDE.md`, `.agents/install-block.md`, `.agents/writing
 - install commands say `hugues-vnsgn/skills`, not `mattpocock/skills` (source of truth: [`.agents/install-block.md`](../.agents/install-block.md));
 - the fork README framing and its Mobile and Platform sections survived;
 - no fork skill has been re-added to an upstream bucket README.
+
+### `AGENTS.md`: kept a symlink to `CLAUDE.md`
+
+**Why:** upstream commit `26fa27a` made `AGENTS.md` its real instructions file and deleted `CLAUDE.md`, the reverse of the layout both repos had used. The fork's `CLAUDE.md` carries far more than upstream's conventions (the house tree, the beads block, the tracker and glossary pointers), and Claude Code and `bd` both read or write it by that name. The 2026-12-15 sync kept the fork's layout: `CLAUDE.md` stays the real file and `AGENTS.md` stays a symlink to it. First seen in that sync.
+
+**Recipe:** upstream's edits to `AGENTS.md` arrive as a conflict against the symlink, and any upstream re-add of `CLAUDE.md` as modify/delete or add/add. Restore the fork's pair, then port upstream's prose change into `CLAUDE.md` by hand:
+
+```bash
+git checkout HEAD -- AGENTS.md CLAUDE.md
+git diff "$LAST"..upstream/main -- AGENTS.md   # the prose to port into CLAUDE.md
+```
+
+Port only upstream's convention text; where it describes the plugin route or the promoted set, keep the fork's version. If the fork ever adopts upstream's layout instead, drop `AGENTS.md` from [`sanctioned-edits.txt`](./sanctioned-edits.txt), this section, and the `CLAUDE.md` Additions row in the same change.
 
 ### `package.json`, `package-lock.json`, `.changeset/config.json`, `.gitignore`
 
@@ -115,11 +129,19 @@ This is a one-line divergence on purpose. MIT requires that "the above copyright
 
 **Recipe:** keep both, and reconcile by re-running `bash scripts/harness/test_guardrail.sh`; the tests are the arbiter, not the diff.
 
-### `skills/misc/{migrate-to-shoehorn,scaffold-exercises,setup-pre-commit}/`: made user-invoked
+### `skills/misc/{migrate-to-shoehorn,scaffold-exercises}/`: made user-invoked
 
-**Why:** each is a one-off job (a migration to shoehorn, scaffolding a course's exercise tree, installing Husky pre-commit hooks) that changes a repo's setup or rewrites many files at once. The fork makes all three user-invoked so they run only when typed, never because a task happened to mention tests, exercises or commit hooks. Two lines per skill: `disable-model-invocation: true` in `SKILL.md` frontmatter, and `policy.allow_implicit_invocation: false` in `agents/openai.yaml`. Nothing else in either file changes.
+**Why:** each is a one-off job (a migration to shoehorn, scaffolding a course's exercise tree) that rewrites many files at once. The fork makes both user-invoked so they run only when typed, never because a task happened to mention tests or exercises. Two lines per skill: `disable-model-invocation: true` in `SKILL.md` frontmatter, and `policy.allow_implicit_invocation: false` in `agents/openai.yaml`. Nothing else in either file changes.
 
-**Recipe:** take upstream's version of all six files, then re-add those two lines. If upstream makes a skill user-invoked itself, its files match the fork's again: drop both entries from [`sanctioned-edits.txt`](./sanctioned-edits.txt), which `forkcheck` demands once they are identical. If upstream deletes or moves one, follow the move and keep the two lines.
+**Recipe:** take upstream's version of all four files, then re-add those two lines. If upstream makes a skill user-invoked itself, its files match the fork's again: drop both entries from [`sanctioned-edits.txt`](./sanctioned-edits.txt), which `forkcheck` demands once they are identical. If upstream moves one, follow the move and keep the two lines. If upstream deletes one, keep the deletion and drop its entries here and in `sanctioned-edits.txt`, as the 2026-12-15 sync did for `setup-pre-commit`.
+
+### `skills/in-progress/software-factory/agents/openai.yaml`: added
+
+Affected: `skills/in-progress/software-factory/agents/openai.yaml` (added).
+
+**Why:** upstream shipped the skill in `4ae2317` without the `agents/openai.yaml` every other upstream skill carries, though its `SKILL.md` sets `disable-model-invocation: true`. The fork adds one with `policy.allow_implicit_invocation: false`, matching upstream's other user-invoked `in-progress/` skills. First seen in the 2026-11-04 sync, which also quoted the unparseable `description`; upstream made the same fix in `9201b96`, so the 2026-12-15 sync dropped that half.
+
+**Recipe:** keep the fork's `agents/openai.yaml` unless upstream adds its own. Once upstream's copy matches, `forkcheck` reports it identical: drop its entry from [`sanctioned-edits.txt`](./sanctioned-edits.txt) and this section.
 
 ### `skills/engineering/{ask-matt,code-review,to-spec,to-tickets,triage,wayfinder}/SKILL.md`
 
